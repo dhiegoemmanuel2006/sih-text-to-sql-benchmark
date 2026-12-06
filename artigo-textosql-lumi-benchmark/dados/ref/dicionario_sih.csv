@@ -1,0 +1,84 @@
+coluna,tipo,descricao_datasus
+ano_cmpt,char(4),"Ano de processamento da AIH, no formato aaaa."
+car_int,char(2),Caráter da internação.
+cbor,char(3),"Ocupação do paciente, segundo a Classificação Brasileira de Ocupações – CBO."
+cep,char(8),CEP do paciente.
+cgc_hosp,char(14),CNPJ do Estabelecimento.
+cid_asso,char(4),CID causa.
+cid_morte,char(4),CID da morte.
+cid_notif,char(4),CID de Notificação.
+cnaer,char(3),Código de acidente de trabalho.
+cnes,char(7),Código CNES do hospital.
+cnpj_mant,char(14),CNPJ da mantenedora.
+cobranca,char(2),Motivo de Saída/Permanência
+cod_idade,char(1),Unidade de medida da idade.
+complex,char(2),Complexidade.
+cpf_aut,char(11),Zerado
+destao,char(1),Indica o tipo de gestão do hospital.
+diag_princ,char(4),Código do diagnóstico principal (CID10).
+diag_secun,char(4),Código do diagnostico secundário (CID10). Preenchido com zeros a partir de 201501.
+diar_acom,numeric(3),Quantidade de diárias de acompanhante.
+dias_perm,numeric(5),Dias de Permanência.
+di_inter,char(8),Data de internação no formato aaammdd.
+dt_saida,char(8),"Data de saída, no formato aaaammdd."
+espec,char(2),Especialidade do Leito
+etnia,char(4),"Etnia do paciente, se raça cor for indígena."
+faec_tp,char(6),Subtipo de financiamento FAEC.
+financ,char(2),Tipo de financiamento.
+gestor_cod,char(3),Motivo de autorização da AIH pelo Gestor.
+gestor_cpf,char(11),Número do CPF do Gestor.
+gestor_dt,char(8),Data da autorização dada pelo Gestor (aaaammdd).
+gestor_tp,char(1),Tipo de gestor.
+gestrisco,char(1),Indicador se é gestante de risco.
+homonimo,char(1),Indicador se o paciente da AIH é homônimo do paciente de outra AIH.
+idade,numeric(2),Idade.
+ident,char(1),Identificação do tipo da AIH.
+ind_vdrl,char(1),Indica exame VDRL.
+infehosp,char(1),Status de infecção hospitalar.
+insc_pn,char(12),Número da gestante no pré-natal.
+instru,char(1),Grau de instrução do paciente.
+marca_uti,char(2),Indica qual o tipo de UTI utilizada pelo paciente.
+mes_cmpt,char(2),"Mês de processamento da AIH, no formato mm."
+morte,numeric(1),Indica Óbito
+munic_mov,char(6),Município do Estabelecimento.
+munic_res,char(6),Município de Residência do Paciente
+nacional,char(2),Código da nacionalidade do paciente.
+nasc,char(8),Data de nascimento do paciente (aaaammdd).
+natureza,char(2),Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza.
+nat_jur,char(4),"Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA"
+num_filhos,numeric(2),Número de filhos do paciente.
+num_proc,char(4),Zerado
+n_aih,char(13),Número da AIH.
+proc_rea,char(10),Procedimento realizado.
+proc_solic,char(10),Procedimento solicitado.
+qt_diarias,numeric(3),Quantidade de diárias.
+raca_cor,char(4),Raça/Cor do paciente.
+regct,char(4),Regra contratual.
+remessa,char(21),Número da remessa. Cartão Nacional de Saúde. número do Cartão Nacional de Saúde. incluído no valor total da AIH. incluído no valor total da AIH. serviços hospitalares. Está incluído no valor total da AIH. serviços profissionais. Está incluído no valor total da AIH. 3. Layout dos arquivos SP*.dbf
+rubrica,numeric(5),Zerado
+sequencia,numeric(9),Sequencial da AIH na remessa.
+sexo,char(1),Sexo do paciente.
+tot_pt_sp,numeric(6),Zerado
+uf_zi,char(6),Município Gestor.
+us_tot,"numeric(10,2)","Valor total, em dólar."
+uti_int_al,numeric(2),Zerado
+uti_int_an,numeric(2),Zerado
+uti_int_in,numeric(2),Zerado
+uti_int_to,numeric(3),Quantidade de diárias em unidade intermediaria.
+uti_mes_al,numeric(2),Zerado
+uti_mes_an,numeric(2),Zerado
+uti_mes_in,numeric(2),Zerado
+uti_mes_to,numeric(3),Quantidade de dias de UTI no mês.
+val_acomp,"numeric(13,2)",Zerado
+val_obsang,"numeric(11,2)",Zerado
+val_ortp,"numeric(13,2)",Zerado
+val_rn,"numeric(13,2)",Zerado
+val_sadt,"numeric(13,2)",Zerado
+val_sadtsr,"numeric(11,2)",Zerado
+val_sangue,"numeric(13,2)",Zerado
+val_sh,"numeric(13,2)",Valor de serviços hospitalares.
+val_sp,"numeric(13,2)",Valor de serviços profissionais.
+val_tot,"numeric(14,2)",Valor total da AIH.
+val_transp,"numeric(13,2)",Zerado
+val_uti,"numeric(8,2)",Valor de UTI.
+vincprev,char(1),Vínculo com a Previdência.

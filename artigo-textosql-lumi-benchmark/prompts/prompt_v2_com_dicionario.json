@@ -1,0 +1,12 @@
+{
+  "versao": "v2",
+  "descricao": "Prompt com dicionario de colunas do DATASUS. Nao usado na rodada registrada em resultados/.",
+  "system": "Você é um especialista em SQL. Dada uma pergunta em português e um esquema de banco SQLite, escreva uma única consulta SQL que responda à pergunta. Responda apenas com o SQL, sem explicação e sem bloco de markdown.",
+  "user": "Esquema:\n\n{ddl}\n\nDicionario de colunas (DATASUS):\n{dicionario}\n\nPergunta: {pergunta}\nSQL:",
+  "parametros": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "dicionario_arquivo": "dicionario_colunas_sih.json",
+  "observacao": "O {ddl} vem do sqlite_master. O {dicionario} descreve cada coluna em portugues."
+}

@@ -34,9 +34,14 @@ artigo/*.synctex.gz
 dados/sih_go/*.csv
 dados/sih_go/*.db
 dados/sih_go/dbc/
-dados/ref/
 dados/dbs/
 
 # ambiente python
 ../.venv/
 .venv/
+
+# referencias: guardar so o dicionario e o informe tecnico
+dados/ref/*.zip
+dados/ref/sigtap/
+dados/ref/cid10/
+dados/ref/tabsih/
