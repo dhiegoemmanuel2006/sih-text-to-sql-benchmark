@@ -212,9 +212,13 @@ def main():
     p.add_argument("--repeticoes", type=int, default=1)
     p.add_argument("--paralelo", type=int, default=4)
     p.add_argument("--prompt", default=str(PROMPT_PATH))
+    p.add_argument("--tag", default=None, help="sufixo das saidas; default = versao do prompt")
     args = p.parse_args()
 
     prompt = json.loads(pathlib.Path(args.prompt).read_text(encoding="utf-8"))
+    tag = args.tag or prompt.get("versao", "v1")
+    bruto_dir = RESULTADOS / f"bruto_dialetos_{tag}"
+    excel = RESULTADOS / f"comparativo_dialetos_{tag}.xlsx"
     chave = ler_chave()
     dicionario = dicionario_texto(args.prompt)
     perguntas = list(csv.DictReader(PERGUNTAS.open(encoding="utf-8")))
@@ -230,7 +234,7 @@ def main():
     print(f"modelos: {len(args.modelos)} | repeticoes: {args.repeticoes} | "
           f"chamadas: {len(args.modelos) * len(perguntas) * 2 * args.repeticoes}")
 
-    BRUTO.mkdir(parents=True, exist_ok=True)
+    bruto_dir.mkdir(parents=True, exist_ok=True)
     registros = []
     t_inicio = time.time()
 
@@ -238,7 +242,7 @@ def main():
         sistema = prompt["system"].format(dialeto=nome_dialeto, dicionario=dicionario)
         for modelo in args.modelos:
             print(f"\n== {modelo} | {dialeto}")
-            saida = BRUTO / f"{modelo.replace('/', '_')}__{dialeto}.jsonl"
+            saida = bruto_dir / f"{modelo.replace('/', '_')}__{dialeto}.jsonl"
             feitos = {}
             if saida.exists():
                 for linha in saida.open(encoding="utf-8"):
@@ -361,7 +365,7 @@ def main():
         for col in aba.columns:
             largura = max((len(str(c.value)) if c.value is not None else 0) for c in col)
             aba.column_dimensions[col[0].column_letter].width = min(max(12, largura + 2), 60)
-    wb.save(EXCEL)
+    wb.save(excel)
 
     print(f"\n{'modelo':44}{'dialeto':10}{'EX':>4}{'EX%':>7}{'EXl%':>7}{'lat(s)':>8}")
     for modelo in args.modelos:
@@ -376,7 +380,7 @@ def main():
             print(f"{modelo:44}{dialeto:10}{ex:>4}{100*ex/n:>6.1f}%{100*exl/n:>6.1f}%"
                   f"{sum(lat)/len(lat):>8.2f}")
     print(f"\ntempo total: {(time.time()-t_inicio)/60:.1f} min")
-    print("excel:", EXCEL)
+    print("excel:", excel)
 
 
 if __name__ == "__main__":
