@@ -1,0 +1,1070 @@
+{
+ "fonte": "IT_SIHSUS_1603.pdf (DATASUS) + amostragem do banco SIH Goias 2020-2026",
+ "tabelas": {
+  "internacao": {
+   "uf_zi": {
+    "tipo": "text",
+    "descricao": "Município Gestor.",
+    "negocio": "Codigo IBGE de 6 digitos do municipio gestor da AIH (nao e a sigla da UF). Municipios de Goias comecam com 52.",
+    "exemplos": [
+     "520000",
+     "520870",
+     "520140"
+    ]
+   },
+   "ano_cmpt": {
+    "tipo": "text",
+    "descricao": "Ano de processamento da AIH, no formato aaaa.",
+    "negocio": "Ano de competencia, ou seja, o ano de processamento da AIH pelo gestor. Nao e a data da internacao.",
+    "exemplos": [
+     "2025",
+     "2024",
+     "2023"
+    ]
+   },
+   "mes_cmpt": {
+    "tipo": "text",
+    "descricao": "Mês de processamento da AIH, no formato mm.",
+    "negocio": "Mes de competencia, com dois digitos: '01' a '12'.",
+    "exemplos": [
+     "08",
+     "07",
+     "05"
+    ]
+   },
+   "espec": {
+    "tipo": "text",
+    "descricao": "Especialidade do Leito",
+    "negocio": "Especialidade do leito onde o paciente ficou internado.",
+    "exemplos": [
+     "03",
+     "01",
+     "02"
+    ]
+   },
+   "cgc_hosp": {
+    "tipo": "text",
+    "descricao": "CNPJ do Estabelecimento.",
+    "exemplos": [
+     "01585595000157",
+     "01567601000224",
+     "01038751000160"
+    ]
+   },
+   "n_aih": {
+    "tipo": "text",
+    "descricao": "Número da AIH.",
+    "negocio": "Numero da Autorizacao de Internacao Hospitalar, identificador do registro de internacao.",
+    "exemplos": [
+     "5220100286533",
+     "5220100286522",
+     "5220100286500"
+    ]
+   },
+   "ident": {
+    "tipo": "text",
+    "descricao": "Identificação do tipo da AIH.",
+    "negocio": "Identificacao do tipo da AIH.",
+    "exemplos": [
+     "1",
+     "5"
+    ]
+   },
+   "cep": {
+    "tipo": "text",
+    "descricao": "CEP do paciente.",
+    "exemplos": [
+     "75860000",
+     "76400000",
+     "76330000"
+    ]
+   },
+   "munic_res": {
+    "tipo": "text",
+    "descricao": "Município de Residência do Paciente",
+    "negocio": "Codigo IBGE de 6 digitos do municipio onde o paciente mora. Use este campo para perguntas sobre residencia.",
+    "exemplos": [
+     "520870",
+     "520140",
+     "520110"
+    ]
+   },
+   "nasc": {
+    "tipo": "text",
+    "descricao": "Data de nascimento do paciente (aaaammdd).",
+    "negocio": "Data de nascimento do paciente no formato aaaammdd.",
+    "exemplos": [
+     "19790920",
+     "20040304",
+     "19630624"
+    ]
+   },
+   "sexo": {
+    "tipo": "text",
+    "descricao": "Sexo do paciente.",
+    "negocio": "Sexo do paciente codificado: '1' masculino, '3' feminino, '4' ignorado.",
+    "exemplos": [
+     "3",
+     "1",
+     "4"
+    ]
+   },
+   "uti_mes_in": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "uti_mes_an": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "uti_mes_al": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "uti_mes_to": {
+    "tipo": "text",
+    "descricao": "Quantidade de dias de UTI no mês.",
+    "negocio": "Quantidade de dias de UTI no mes.",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "marca_uti": {
+    "tipo": "text",
+    "descricao": "Indica qual o tipo de UTI utilizada pelo paciente.",
+    "negocio": "Tipo de UTI utilizada. '00' significa que nao houve UTI.",
+    "exemplos": [
+     "00",
+     "75",
+     "51"
+    ]
+   },
+   "uti_int_in": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "uti_int_an": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "uti_int_al": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "uti_int_to": {
+    "tipo": "text",
+    "descricao": "Quantidade de diárias em unidade intermediaria.",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "diar_acom": {
+    "tipo": "text",
+    "descricao": "Quantidade de diárias de acompanhante.",
+    "exemplos": [
+     "0",
+     "2",
+     "1"
+    ]
+   },
+   "qt_diarias": {
+    "tipo": "text",
+    "descricao": "Quantidade de diárias.",
+    "negocio": "Quantidade de diarias cobradas na AIH.",
+    "exemplos": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "proc_solic": {
+    "tipo": "text",
+    "descricao": "Procedimento solicitado.",
+    "negocio": "Codigo SIGTAP do procedimento solicitado, que pode diferir do realizado.",
+    "exemplos": [
+     "0303140151",
+     "0411010034",
+     "0301060088"
+    ]
+   },
+   "proc_rea": {
+    "tipo": "text",
+    "descricao": "Procedimento realizado.",
+    "negocio": "Codigo SIGTAP do procedimento efetivamente realizado, 10 digitos. Liga a tabela procedimento.codigo.",
+    "exemplos": [
+     "0301060088",
+     "0411010034",
+     "0303140151"
+    ]
+   },
+   "val_sh": {
+    "tipo": "text",
+    "descricao": "Valor de serviços hospitalares.",
+    "negocio": "Valor dos servicos hospitalares da AIH em reais: diarias, taxas e materiais.",
+    "exemplos": [
+     "33.34",
+     "504.07",
+     "41.34"
+    ]
+   },
+   "val_sp": {
+    "tipo": "text",
+    "descricao": "Valor de serviços profissionais.",
+    "negocio": "Valor dos servicos profissionais da AIH em reais: honorarios medicos.",
+    "exemplos": [
+     "10.88",
+     "78.35",
+     "276.43"
+    ]
+   },
+   "val_sadt": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_rn": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_acomp": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_ortp": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_sangue": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_sadtsr": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_transp": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_obsang": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_ped1ac": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0.0"
+    ]
+   },
+   "val_tot": {
+    "tipo": "text",
+    "descricao": "Valor total da AIH.",
+    "negocio": "Valor total aprovado da AIH em reais. Soma servicos hospitalares, profissionais, UTI e materiais. E o valor de pagamento, nao o custo real.",
+    "exemplos": [
+     "44.22",
+     "582.42",
+     "52.22"
+    ]
+   },
+   "val_uti": {
+    "tipo": "text",
+    "descricao": "Valor de UTI.",
+    "negocio": "Valor cobrado de UTI na AIH em reais.",
+    "exemplos": [
+     "0.0",
+     "600.0",
+     "1200.0"
+    ]
+   },
+   "us_tot": {
+    "tipo": "text",
+    "descricao": "Valor total, em dólar.",
+    "exemplos": [
+     "8.15",
+     "8.53",
+     "7.81"
+    ]
+   },
+   "dt_inter": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "negocio": "Data da internacao no formato aaaammdd.",
+    "exemplos": [
+     "20080101",
+     "20230228",
+     "20240416"
+    ]
+   },
+   "dt_saida": {
+    "tipo": "text",
+    "descricao": "Data de saída, no formato aaaammdd.",
+    "negocio": "Data de saida ou alta no formato aaaammdd.",
+    "exemplos": [
+     "20250228",
+     "20250430",
+     "20250131"
+    ]
+   },
+   "diag_princ": {
+    "tipo": "text",
+    "descricao": "Código do diagnóstico principal (CID10).",
+    "negocio": "Codigo CID-10 do diagnostico principal, com 4 caracteres (letra e 3 digitos). Liga a tabela cid10.codigo.",
+    "exemplos": [
+     "O800",
+     "B342",
+     "J189"
+    ]
+   },
+   "diag_secun": {
+    "tipo": "text",
+    "descricao": "Código do diagnostico secundário (CID10). Preenchido com zeros a partir de 201501.",
+    "negocio": "Codigo CID-10 do diagnostico secundario.",
+    "exemplos": [
+     "0000"
+    ]
+   },
+   "cobranca": {
+    "tipo": "text",
+    "descricao": "Motivo de Saída/Permanência",
+    "exemplos": [
+     "12",
+     "61",
+     "15"
+    ]
+   },
+   "natureza": {
+    "tipo": "text",
+    "descricao": "Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza.",
+    "exemplos": [
+     "00"
+    ]
+   },
+   "nat_jur": {
+    "tipo": "text",
+    "descricao": "Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA",
+    "exemplos": [
+     "1023",
+     "1244",
+     "3999"
+    ]
+   },
+   "gestao": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "negocio": "Tipo de gestao do estabelecimento.",
+    "exemplos": [
+     "1",
+     "2"
+    ]
+   },
+   "rubrica": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "ind_vdrl": {
+    "tipo": "text",
+    "descricao": "Indica exame VDRL.",
+    "exemplos": [
+     "0",
+     "1"
+    ]
+   },
+   "munic_mov": {
+    "tipo": "text",
+    "descricao": "Município do Estabelecimento.",
+    "negocio": "Codigo IBGE de 6 digitos do municipio onde fica o estabelecimento que internou. Use para perguntas sobre local de atendimento.",
+    "exemplos": [
+     "520870",
+     "520140",
+     "520110"
+    ]
+   },
+   "cod_idade": {
+    "tipo": "text",
+    "descricao": "Unidade de medida da idade.",
+    "negocio": "Unidade da idade. '4' significa anos e e o valor da maioria dos registros; '2', '3' e '5' sao unidades menores (dias, meses). Perguntas por faixa etaria devem filtrar cod_idade = '4'.",
+    "exemplos": [
+     "4",
+     "2",
+     "3"
+    ]
+   },
+   "idade": {
+    "tipo": "text",
+    "descricao": "Idade.",
+    "negocio": "Idade do paciente, na unidade indicada por cod_idade.",
+    "exemplos": [
+     "25",
+     "24",
+     "23"
+    ]
+   },
+   "dias_perm": {
+    "tipo": "text",
+    "descricao": "Dias de Permanência.",
+    "negocio": "Quantidade de dias de permanencia na internacao. Zero em internacoes de mesmo dia.",
+    "exemplos": [
+     "2",
+     "1",
+     "3"
+    ]
+   },
+   "morte": {
+    "tipo": "text",
+    "descricao": "Indica Óbito",
+    "negocio": "Indicador de obito: 1 quando o paciente morreu na internacao, 0 caso contrario.",
+    "exemplos": [
+     "0",
+     "1"
+    ]
+   },
+   "nacional": {
+    "tipo": "text",
+    "descricao": "Código da nacionalidade do paciente.",
+    "exemplos": [
+     "010",
+     "099",
+     "092"
+    ]
+   },
+   "num_proc": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": []
+   },
+   "car_int": {
+    "tipo": "text",
+    "descricao": "Caráter da internação.",
+    "negocio": "Carater da internacao: eletiva ou urgencia.",
+    "exemplos": [
+     "02",
+     "01",
+     "05"
+    ]
+   },
+   "tot_pt_sp": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "cpf_aut": {
+    "tipo": "text",
+    "descricao": "Zerado",
+    "exemplos": []
+   },
+   "homonimo": {
+    "tipo": "text",
+    "descricao": "Indicador se o paciente da AIH é homônimo do paciente de outra AIH.",
+    "exemplos": [
+     "0",
+     "2"
+    ]
+   },
+   "num_filhos": {
+    "tipo": "text",
+    "descricao": "Número de filhos do paciente.",
+    "exemplos": [
+     "0",
+     "2",
+     "3"
+    ]
+   },
+   "instru": {
+    "tipo": "text",
+    "descricao": "Grau de instrução do paciente.",
+    "negocio": "Grau de instrucao do paciente.",
+    "exemplos": [
+     "0",
+     "3",
+     "2"
+    ]
+   },
+   "cid_notif": {
+    "tipo": "text",
+    "descricao": "CID de Notificação.",
+    "negocio": "CID de notificacao compulsoria, quando aplicavel.",
+    "exemplos": [
+     "Z302",
+     "O150",
+     "O100"
+    ]
+   },
+   "contracep1": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "00",
+     "08",
+     "10"
+    ]
+   },
+   "contracep2": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "00",
+     "08",
+     "10"
+    ]
+   },
+   "gestrisco": {
+    "tipo": "text",
+    "descricao": "Indicador se é gestante de risco.",
+    "exemplos": [
+     "1",
+     "0"
+    ]
+   },
+   "insc_pn": {
+    "tipo": "text",
+    "descricao": "Número da gestante no pré-natal.",
+    "exemplos": [
+     "000000000000",
+     "000000000001",
+     "000000000007"
+    ]
+   },
+   "seq_aih5": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "000"
+    ]
+   },
+   "cbor": {
+    "tipo": "text",
+    "descricao": "Ocupação do paciente, segundo a Classificação Brasileira de Ocupações – CBO.",
+    "exemplos": [
+     "000000",
+     "225265",
+     "225250"
+    ]
+   },
+   "cnaer": {
+    "tipo": "text",
+    "descricao": "Código de acidente de trabalho.",
+    "exemplos": [
+     "000",
+     "851"
+    ]
+   },
+   "vincprev": {
+    "tipo": "text",
+    "descricao": "Vínculo com a Previdência.",
+    "exemplos": [
+     "0",
+     "6",
+     "5"
+    ]
+   },
+   "gestor_cod": {
+    "tipo": "text",
+    "descricao": "Motivo de autorização da AIH pelo Gestor.",
+    "exemplos": [
+     "00000",
+     "00007",
+     "00014"
+    ]
+   },
+   "gestor_tp": {
+    "tipo": "text",
+    "descricao": "Tipo de gestor.",
+    "exemplos": [
+     "0",
+     "1"
+    ]
+   },
+   "gestor_cpf": {
+    "tipo": "text",
+    "descricao": "Número do CPF do Gestor.",
+    "exemplos": [
+     "000000000000000",
+     "000051781930163",
+     "000000284955191"
+    ]
+   },
+   "gestor_dt": {
+    "tipo": "text",
+    "descricao": "Data da autorização dada pelo Gestor (aaaammdd).",
+    "exemplos": []
+   },
+   "cnes": {
+    "tipo": "text",
+    "descricao": "Código CNES do hospital.",
+    "negocio": "Codigo do estabelecimento de saude no cadastro nacional (7 digitos). Liga a AIH ao hospital.",
+    "exemplos": [
+     "7743068",
+     "2338262",
+     "0547484"
+    ]
+   },
+   "cnpj_mant": {
+    "tipo": "text",
+    "descricao": "CNPJ da mantenedora.",
+    "exemplos": [
+     "02529964000157",
+     "25141524000123",
+     "01567601000143"
+    ]
+   },
+   "infehosp": {
+    "tipo": "text",
+    "descricao": "Status de infecção hospitalar.",
+    "exemplos": []
+   },
+   "cid_asso": {
+    "tipo": "text",
+    "descricao": "CID causa.",
+    "exemplos": [
+     "0000"
+    ]
+   },
+   "cid_morte": {
+    "tipo": "text",
+    "descricao": "CID da morte.",
+    "negocio": "Codigo CID-10 da causa do obito, quando houve obito.",
+    "exemplos": [
+     "0000"
+    ]
+   },
+   "complex": {
+    "tipo": "text",
+    "descricao": "Complexidade.",
+    "negocio": "Complexidade do procedimento: '02' media e '03' alta.",
+    "exemplos": [
+     "02",
+     "03"
+    ]
+   },
+   "financ": {
+    "tipo": "text",
+    "descricao": "Tipo de financiamento.",
+    "negocio": "Tipo de financiamento do procedimento.",
+    "exemplos": [
+     "06",
+     "04",
+     "05"
+    ]
+   },
+   "faec_tp": {
+    "tipo": "text",
+    "descricao": "Subtipo de financiamento FAEC.",
+    "exemplos": [
+     "040080",
+     "040066",
+     "040032"
+    ]
+   },
+   "regct": {
+    "tipo": "text",
+    "descricao": "Regra contratual.",
+    "exemplos": [
+     "0000",
+     "7102",
+     "7109"
+    ]
+   },
+   "raca_cor": {
+    "tipo": "text",
+    "descricao": "Raça/Cor do paciente.",
+    "negocio": "Raca ou cor declarada, conforme codificacao do IBGE.",
+    "exemplos": [
+     "03",
+     "01",
+     "99"
+    ]
+   },
+   "etnia": {
+    "tipo": "text",
+    "descricao": "Etnia do paciente, se raça cor for indígena.",
+    "exemplos": [
+     "0000",
+     "0003",
+     "0245"
+    ]
+   },
+   "sequencia": {
+    "tipo": "text",
+    "descricao": "Sequencial da AIH na remessa.",
+    "exemplos": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "remessa": {
+    "tipo": "text",
+    "descricao": "Número da remessa. Cartão Nacional de Saúde. número do Cartão Nacional de Saúde. incluído no valor total da AIH. incluído no valor total da AIH. serviços hospitalares. Está incluído no valor total da AIH. serviços profissionais. Está incluído no valor total da AIH. 3. Layout dos arquivos SP*.dbf",
+    "exemplos": [
+     "HE52000001N202608.DTS",
+     "HE52000001N202607.DTS",
+     "HE52000001N202609.DTS"
+    ]
+   },
+   "aud_just": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "LIBERADO PELO MDICO AUTORIZADOR",
+     "APROVADO",
+     "PACIENTE SEM CNS"
+    ]
+   },
+   "sis_just": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "PACIENTE SEM CNS",
+     "PACIENTE NAO TEM CNS",
+     "ATENDIMENTO DE URGENCIA"
+    ]
+   },
+   "val_sh_fed": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0.0",
+     "746.46",
+     "427.52"
+    ]
+   },
+   "val_sp_fed": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0.0",
+     "245.99",
+     "210.45"
+    ]
+   },
+   "val_sh_ges": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0.0",
+     "197.16",
+     "197.17"
+    ]
+   },
+   "val_sp_ges": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0.0",
+     "157.46",
+     "245.99"
+    ]
+   },
+   "val_uci": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0.0",
+     "180.0",
+     "360.0"
+    ]
+   },
+   "marca_uci": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "00",
+     "01",
+     "02"
+    ]
+   },
+   "diagsec1": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "Y349",
+     "W199",
+     "X590"
+    ]
+   },
+   "diagsec2": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "N179",
+     "J189",
+     "N390"
+    ]
+   },
+   "diagsec3": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "N179",
+     "I10",
+     "J189"
+    ]
+   },
+   "diagsec4": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "I10",
+     "N179",
+     "J449"
+    ]
+   },
+   "diagsec5": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "I10",
+     "N189",
+     "N179"
+    ]
+   },
+   "diagsec6": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "N189",
+     "I10",
+     "A419"
+    ]
+   },
+   "diagsec7": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "S729",
+     "S328",
+     "R10"
+    ]
+   },
+   "diagsec8": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": []
+   },
+   "diagsec9": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": []
+   },
+   "tpdisec1": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "2",
+     "1"
+    ]
+   },
+   "tpdisec2": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "tpdisec3": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "tpdisec4": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "tpdisec5": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "tpdisec6": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "tpdisec7": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "tpdisec8": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "tpdisec9": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "0"
+    ]
+   },
+   "fonte_orc": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "00"
+    ]
+   },
+   "arquivo": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "RDGO2505.dbc",
+     "RDGO2607.dbc",
+     "RDGO2608.dbc"
+    ]
+   },
+   "competencia": {
+    "tipo": "text",
+    "descricao": "nao documentado no informe tecnico",
+    "exemplos": [
+     "2505",
+     "2607",
+     "2608"
+    ]
+   }
+  },
+  "cid10": {
+   "codigo": {
+    "tipo": "text",
+    "descricao": "codigo da subcategoria CID-10"
+   },
+   "descricao": {
+    "tipo": "text",
+    "descricao": "descricao da subcategoria"
+   },
+   "capitulo": {
+    "tipo": "text",
+    "descricao": "numero do capitulo CID-10"
+   },
+   "descricao_capitulo": {
+    "tipo": "text",
+    "descricao": "nome do capitulo CID-10"
+   }
+  },
+  "procedimento": {
+   "codigo": {
+    "tipo": "text",
+    "descricao": "codigo do procedimento SIGTAP"
+   },
+   "nome": {
+    "tipo": "text",
+    "descricao": "nome do procedimento"
+   },
+   "complexidade": {
+    "tipo": "text",
+    "descricao": "1=basica, 2=media, 3=alta"
+   },
+   "sexo": {
+    "tipo": "text",
+    "descricao": "restricao de sexo"
+   },
+   "vl_sh": {
+    "tipo": "text",
+    "descricao": "valor hospitalar de tabela"
+   },
+   "vl_sa": {
+    "tipo": "text",
+    "descricao": "valor ambulatorial de tabela"
+   },
+   "vl_sp": {
+    "tipo": "text",
+    "descricao": "valor de servicos profissionais"
+   },
+   "competencia": {
+    "tipo": "text",
+    "descricao": "competencia SIGTAP"
+   }
+  },
+  "municipio": {
+   "cod_ibge": {
+    "tipo": "text",
+    "descricao": "codigo IBGE de 6 digitos"
+   },
+   "nome": {
+    "tipo": "text",
+    "descricao": "nome do municipio"
+   },
+   "uf": {
+    "tipo": "text",
+    "descricao": "unidade da federação"
+   }
+  }
+ }
+}

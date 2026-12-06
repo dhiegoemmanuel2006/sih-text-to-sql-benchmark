@@ -90,8 +90,20 @@ def ddl_postgres():
                        for t, cols in sorted(por_tabela.items()))
 
 
-def dicionario_texto():
-    pr = json.loads(PROMPT_PATH.read_text(encoding="utf-8"))
+def dicionario_texto(caminho_prompt=None):
+    pr = json.loads(pathlib.Path(caminho_prompt or PROMPT_PATH).read_text(encoding="utf-8"))
+    if pr.get("metadados_arquivo"):
+        d = json.loads((RAIZ / "prompts" / pr["metadados_arquivo"]).read_text(encoding="utf-8"))
+        linhas = []
+        for tabela, cols in d["tabelas"].items():
+            for col, info in cols.items():
+                desc = info.get("negocio") or info.get("descricao") or ""
+                exemplos = info.get("exemplos") or []
+                texto = f"- {tabela}.{col} ({info.get('tipo','text')}): {desc}"
+                if exemplos:
+                    texto += " Ex.: " + ", ".join(exemplos)
+                linhas.append(texto)
+        return "\n".join(linhas)
     d = json.loads((RAIZ / "prompts" / pr["dicionario_arquivo"]).read_text(encoding="utf-8"))
     linhas = []
     for tabela, cols in d.items():
@@ -204,7 +216,7 @@ def main():
 
     prompt = json.loads(pathlib.Path(args.prompt).read_text(encoding="utf-8"))
     chave = ler_chave()
-    dicionario = dicionario_texto()
+    dicionario = dicionario_texto(args.prompt)
     perguntas = list(csv.DictReader(PERGUNTAS.open(encoding="utf-8")))
 
     esquemas = {

@@ -1,0 +1,22 @@
+{
+  "versao": "v4",
+  "descricao": "Persona + objetivo + dicionario enriquecido (descricao de negocio e exemplos de valores) + schema + input.",
+  "system": "## Persona\nVocê é um Especialista em Análise de Dados {dialeto}.\n\n## Objetivo\nO usuário te fará uma pergunta relacionada a sua base de dados. Você deve responder unicamente com o SQL que responde à pergunta do usuário, sem explicação e sem bloco de markdown.",
+  "user": "## Dicionário da base\n{dicionario}\n\n## Schema\n{ddl}\n\n## Input\nPergunta do usuário: {pergunta}",
+  "parametros": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "dialetos": {
+    "sqlite": {
+      "nome": "SQLite",
+      "motor": "sqlite"
+    },
+    "postgres": {
+      "nome": "PostgreSQL",
+      "motor": "postgres"
+    }
+  },
+  "metadados_arquivo": "metadados_colunas_sih.json",
+  "observacao": "Cada coluna entra como: - tabela.coluna (tipo): descricao de negocio. Ex.: valor1, valor2, valor3"
+}
