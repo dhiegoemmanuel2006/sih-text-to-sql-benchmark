@@ -1,0 +1,572 @@
+{
+ "uf_zi": [
+  "C",
+  6,
+  0
+ ],
+ "ano_cmpt": [
+  "C",
+  4,
+  0
+ ],
+ "mes_cmpt": [
+  "C",
+  2,
+  0
+ ],
+ "espec": [
+  "C",
+  2,
+  0
+ ],
+ "cgc_hosp": [
+  "C",
+  14,
+  0
+ ],
+ "n_aih": [
+  "C",
+  13,
+  0
+ ],
+ "ident": [
+  "C",
+  1,
+  0
+ ],
+ "cep": [
+  "C",
+  8,
+  0
+ ],
+ "munic_res": [
+  "C",
+  6,
+  0
+ ],
+ "nasc": [
+  "C",
+  8,
+  0
+ ],
+ "sexo": [
+  "C",
+  1,
+  0
+ ],
+ "uti_mes_in": [
+  "N",
+  2,
+  0
+ ],
+ "uti_mes_an": [
+  "N",
+  2,
+  0
+ ],
+ "uti_mes_al": [
+  "N",
+  2,
+  0
+ ],
+ "uti_mes_to": [
+  "N",
+  3,
+  0
+ ],
+ "marca_uti": [
+  "C",
+  2,
+  0
+ ],
+ "uti_int_in": [
+  "N",
+  2,
+  0
+ ],
+ "uti_int_an": [
+  "N",
+  2,
+  0
+ ],
+ "uti_int_al": [
+  "N",
+  2,
+  0
+ ],
+ "uti_int_to": [
+  "N",
+  3,
+  0
+ ],
+ "diar_acom": [
+  "N",
+  3,
+  0
+ ],
+ "qt_diarias": [
+  "N",
+  3,
+  0
+ ],
+ "proc_solic": [
+  "C",
+  10,
+  0
+ ],
+ "proc_rea": [
+  "C",
+  10,
+  0
+ ],
+ "val_sh": [
+  "N",
+  13,
+  2
+ ],
+ "val_sp": [
+  "N",
+  13,
+  2
+ ],
+ "val_sadt": [
+  "N",
+  13,
+  2
+ ],
+ "val_rn": [
+  "N",
+  13,
+  2
+ ],
+ "val_acomp": [
+  "N",
+  13,
+  2
+ ],
+ "val_ortp": [
+  "N",
+  13,
+  2
+ ],
+ "val_sangue": [
+  "N",
+  13,
+  2
+ ],
+ "val_sadtsr": [
+  "N",
+  11,
+  2
+ ],
+ "val_transp": [
+  "N",
+  13,
+  2
+ ],
+ "val_obsang": [
+  "N",
+  11,
+  2
+ ],
+ "val_ped1ac": [
+  "N",
+  11,
+  2
+ ],
+ "val_tot": [
+  "N",
+  14,
+  2
+ ],
+ "val_uti": [
+  "N",
+  8,
+  2
+ ],
+ "us_tot": [
+  "N",
+  10,
+  2
+ ],
+ "dt_inter": [
+  "C",
+  8,
+  0
+ ],
+ "dt_saida": [
+  "C",
+  8,
+  0
+ ],
+ "diag_princ": [
+  "C",
+  4,
+  0
+ ],
+ "diag_secun": [
+  "C",
+  4,
+  0
+ ],
+ "cobranca": [
+  "C",
+  2,
+  0
+ ],
+ "natureza": [
+  "C",
+  2,
+  0
+ ],
+ "nat_jur": [
+  "C",
+  4,
+  0
+ ],
+ "gestao": [
+  "C",
+  1,
+  0
+ ],
+ "rubrica": [
+  "N",
+  5,
+  0
+ ],
+ "ind_vdrl": [
+  "C",
+  1,
+  0
+ ],
+ "munic_mov": [
+  "C",
+  6,
+  0
+ ],
+ "cod_idade": [
+  "C",
+  1,
+  0
+ ],
+ "idade": [
+  "N",
+  2,
+  0
+ ],
+ "dias_perm": [
+  "N",
+  5,
+  0
+ ],
+ "morte": [
+  "N",
+  1,
+  0
+ ],
+ "nacional": [
+  "C",
+  3,
+  0
+ ],
+ "num_proc": [
+  "C",
+  4,
+  0
+ ],
+ "car_int": [
+  "C",
+  2,
+  0
+ ],
+ "tot_pt_sp": [
+  "N",
+  6,
+  0
+ ],
+ "cpf_aut": [
+  "C",
+  11,
+  0
+ ],
+ "homonimo": [
+  "C",
+  1,
+  0
+ ],
+ "num_filhos": [
+  "N",
+  2,
+  0
+ ],
+ "instru": [
+  "C",
+  1,
+  0
+ ],
+ "cid_notif": [
+  "C",
+  4,
+  0
+ ],
+ "contracep1": [
+  "C",
+  2,
+  0
+ ],
+ "contracep2": [
+  "C",
+  2,
+  0
+ ],
+ "gestrisco": [
+  "C",
+  1,
+  0
+ ],
+ "insc_pn": [
+  "C",
+  12,
+  0
+ ],
+ "seq_aih5": [
+  "C",
+  3,
+  0
+ ],
+ "cbor": [
+  "C",
+  6,
+  0
+ ],
+ "cnaer": [
+  "C",
+  3,
+  0
+ ],
+ "vincprev": [
+  "C",
+  1,
+  0
+ ],
+ "gestor_cod": [
+  "C",
+  5,
+  0
+ ],
+ "gestor_tp": [
+  "C",
+  1,
+  0
+ ],
+ "gestor_cpf": [
+  "C",
+  15,
+  0
+ ],
+ "gestor_dt": [
+  "C",
+  8,
+  0
+ ],
+ "cnes": [
+  "C",
+  7,
+  0
+ ],
+ "cnpj_mant": [
+  "C",
+  14,
+  0
+ ],
+ "infehosp": [
+  "C",
+  1,
+  0
+ ],
+ "cid_asso": [
+  "C",
+  4,
+  0
+ ],
+ "cid_morte": [
+  "C",
+  4,
+  0
+ ],
+ "complex": [
+  "C",
+  2,
+  0
+ ],
+ "financ": [
+  "C",
+  2,
+  0
+ ],
+ "faec_tp": [
+  "C",
+  6,
+  0
+ ],
+ "regct": [
+  "C",
+  4,
+  0
+ ],
+ "raca_cor": [
+  "C",
+  2,
+  0
+ ],
+ "etnia": [
+  "C",
+  4,
+  0
+ ],
+ "sequencia": [
+  "N",
+  9,
+  0
+ ],
+ "remessa": [
+  "C",
+  21,
+  0
+ ],
+ "aud_just": [
+  "C",
+  50,
+  0
+ ],
+ "sis_just": [
+  "C",
+  50,
+  0
+ ],
+ "val_sh_fed": [
+  "N",
+  10,
+  2
+ ],
+ "val_sp_fed": [
+  "N",
+  10,
+  2
+ ],
+ "val_sh_ges": [
+  "N",
+  10,
+  2
+ ],
+ "val_sp_ges": [
+  "N",
+  10,
+  2
+ ],
+ "val_uci": [
+  "N",
+  10,
+  2
+ ],
+ "marca_uci": [
+  "C",
+  2,
+  0
+ ],
+ "diagsec1": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec2": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec3": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec4": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec5": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec6": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec7": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec8": [
+  "C",
+  4,
+  0
+ ],
+ "diagsec9": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec1": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec2": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec3": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec4": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec5": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec6": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec7": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec8": [
+  "C",
+  1,
+  0
+ ],
+ "tpdisec9": [
+  "C",
+  1,
+  0
+ ],
+ "fonte_orc": [
+  "C",
+  2,
+  0
+ ]
+}

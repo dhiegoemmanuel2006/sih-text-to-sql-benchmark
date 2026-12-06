@@ -1,0 +1,27 @@
+# ambiente python
+.venv/
+**/__pycache__/
+*.pyc
+
+# segredos
+**/.env
+**/.openrouter.key
+
+# dados brutos grandes, baixados a parte
+artigo-textosql-lumi-benchmark/dados/sih_go/*.csv
+artigo-textosql-lumi-benchmark/dados/sih_go/*.db
+artigo-textosql-lumi-benchmark/dados/sih_go/dbc/
+artigo-textosql-lumi-benchmark/dados/dbs/
+artigo-textosql-lumi-benchmark/dados/ref/*.zip
+artigo-textosql-lumi-benchmark/dados/ref/sigtap/
+artigo-textosql-lumi-benchmark/dados/ref/cid10/
+artigo-textosql-lumi-benchmark/dados/ref/tabsih/
+
+# build latex
+**/*.aux
+**/*.log
+**/*.synctex.gz
+
+# artefatos temporarios
+.or.json
+.spider_data.zip

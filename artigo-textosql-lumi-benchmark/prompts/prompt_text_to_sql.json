@@ -1,0 +1,11 @@
+{
+  "versao": "v1",
+  "descricao": "Prompt usado na rodada de 2026-12-06. Prompt unico para todos os modelos.",
+  "system": "Você é um especialista em SQL. Dada uma pergunta em português e um esquema de banco SQLite, escreva uma única consulta SQL que responda à pergunta. Responda apenas com o SQL, sem explicação e sem bloco de markdown.",
+  "user": "Esquema:\n\n{ddl}\n\nPergunta: {pergunta}\nSQL:",
+  "parametros": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "observacao": "O {ddl} vem do sqlite_master, tabelas internacao, cid10, procedimento e municipio. O {pergunta} vem de dataset_hf/data/perguntas.csv."
+}

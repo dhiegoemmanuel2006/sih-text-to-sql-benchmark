@@ -1,0 +1,21 @@
+id,pergunta_pt,db_id,sql_ouro,dificuldade,anotador
+pt01,Quantos cantores nós temos?,concert_singer,SELECT count(*) FROM singer,facil,spider-dev-pt
+pt02,Encontre o número de tipos distintos de animais de estimação.,pets_1,SELECT count(DISTINCT pettype) FROM pets,facil,spider-dev-pt
+pt03,Quantos continentes existem?,car_1,SELECT count(*) FROM CONTINENTS;,facil,spider-dev-pt
+pt04,"A que país pertence a companhia aérea ""JetBlue Airways""?",flight_2,"SELECT Country FROM AIRLINES WHERE Airline  =  ""JetBlue Airways""",facil,spider-dev-pt
+pt05,Quantos funcionários tem?,employee_hire_evaluation,SELECT count(*) FROM employee,facil,spider-dev-pt
+pt06,Qual é o nome do documento e o id do modelo para o documento com a descrição com a letra 'w' nele?,cre_Doc_Template_Mgt,"SELECT document_name ,  template_id FROM Documents WHERE Document_Description LIKE ""%w%""",facil,spider-dev-pt
+pt07,Liste os nomes dos professores em ordem crescente de idade.,course_teach,SELECT Name FROM teacher ORDER BY Age ASC,facil,spider-dev-pt
+pt08,Encontrar a id e o nome do museu com mais funcionários?,museum_visit,"SELECT museum_id ,  name FROM museum ORDER BY num_of_staff DESC LIMIT 1",medio,spider-dev-pt
+pt09,Encontre o nome e o código do país do jogador que fez o maior número de turnês.,wta_1,"SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id ORDER BY T2.tours DESC LIMIT 1",medio,spider-dev-pt
+pt10,Quais são as situações de morte e ferimentos causadas pelo navio com tonelagem 't'?,battle_death,"SELECT T1.killed ,  T1.injured FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'",medio,spider-dev-pt
+pt11,Qual departamento oferece o maior número de cursos? Lista o nome e a id do departamento.,student_transcripts_tracking,"SELECT T2.department_name ,  T1.department_id FROM Degree_Programs AS T1 JOIN Departments AS T2 ON T1.department_id  =  T2.department_id GROUP BY T1.department_id ORDER BY count(*) DESC LIMIT 1",medio,spider-dev-pt
+pt12,Qual país tem mais canais de TV? Liste o país e o número de canais de TV que possui.,tvshow,"SELECT Country ,  count(*) FROM TV_Channel GROUP BY Country ORDER BY count(*) DESC LIMIT 1;",medio,spider-dev-pt
+pt13,Quais são os nomes dos jogadores de pôquer?,poker_player,SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID,medio,spider-dev-pt
+pt14,"De todos os concorrentes que foram votados, qual é o número de concorrentes e o nome do concorrente que obteve menos votos?",voter_1,"SELECT T1.contestant_number , T1.contestant_name FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number GROUP BY T1.contestant_number ORDER BY count(*) ASC LIMIT 1",medio,spider-dev-pt
+pt15,Em que região está localizada a cidade Cabul?,world_1,"SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  ""Kabul""",medio,spider-dev-pt
+pt16,Mostre as gravadoras compartilhadas por orquestras fundadas antes de 2003 e depois de 2003.,orchestra,SELECT Record_Company FROM orchestra WHERE Year_of_Founded  <  2003 INTERSECT SELECT Record_Company FROM orchestra WHERE Year_of_Founded  >  2003,dificil,spider-dev-pt
+pt17,Mostre-me todas as notas com pelo menos 4 alunos.,network_1,SELECT grade FROM Highschooler GROUP BY grade HAVING count(*)  >=  4,dificil,spider-dev-pt
+pt18,Em quais estados moram proprietários e profissionais?,dog_kennels,SELECT state FROM Owners INTERSECT SELECT state FROM Professionals,dificil,spider-dev-pt
+pt19,Mostre a cidadania compartilhada por cantores com ano de nascimento anterior a 1945 e posterior a 1955.,singer,SELECT Citizenship FROM singer WHERE Birth_Year  <  1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year  >  1955,dificil,spider-dev-pt
+pt20,Liste todos os nomes de músicas por cantores acima da idade média.,concert_singer,SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer),dificil,spider-dev-pt

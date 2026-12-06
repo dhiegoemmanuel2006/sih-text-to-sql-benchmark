@@ -1,0 +1,42 @@
+# Bancos SQLite (grandes, baixados a parte)
+dados/dbs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Saidas de modelo e cache
+resultados/bruto/*.json
+!resultados/bruto/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build LaTeX
+artigo/*.aux
+artigo/*.log
+artigo/*.out
+artigo/*.pdf
+artigo/*.bbl
+artigo/*.blg
+artigo/*.synctex.gz
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+
+# segredo local
+.env
+.openrouter.key
+
+# dados grandes, baixados a parte
+dados/sih_go/*.csv
+dados/sih_go/*.db
+dados/sih_go/dbc/
+dados/ref/
+dados/dbs/
+
+# ambiente python
+../.venv/
+.venv/

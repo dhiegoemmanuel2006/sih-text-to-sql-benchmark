@@ -1,0 +1,21 @@
+id,pergunta_pt,db_id,sql_ouro,dificuldade,anotador
+p01,Quantos clientes estão cadastrados?,piloto_pt,SELECT COUNT(*) FROM clientes,facil,dhiego
+p02,Liste o nome de todos os clientes de Goiânia.,piloto_pt,SELECT nome FROM clientes WHERE cidade = 'Goiânia',facil,dhiego
+p03,Quais produtos pertencem à categoria Bebidas?,piloto_pt,SELECT nome_produto FROM produtos WHERE categoria = 'Bebidas',facil,dhiego
+p04,Quais pedidos estão com status cancelado?,piloto_pt,SELECT id_pedido FROM pedidos WHERE status = 'cancelado',facil,dhiego
+p05,Qual é o preço do produto mais caro?,piloto_pt,SELECT MAX(preco) FROM produtos,facil,dhiego
+p06,Liste os nomes dos clientes em ordem alfabética.,piloto_pt,SELECT nome FROM clientes ORDER BY nome ASC,facil,dhiego
+p07,Quantos produtos existem na categoria Limpeza?,piloto_pt,SELECT COUNT(*) FROM produtos WHERE categoria = 'Limpeza',facil,dhiego
+p08,Qual é o valor total de cada pedido?,piloto_pt,"SELECT id_pedido, ROUND(SUM(quantidade * preco_unitario), 2) AS total FROM itens_pedido GROUP BY id_pedido ORDER BY id_pedido",medio,dhiego
+p09,Quais clientes fizeram pelo menos um pedido em 2024?,piloto_pt,SELECT DISTINCT c.nome FROM clientes c JOIN pedidos p ON p.id_cliente = c.id_cliente WHERE p.data_pedido LIKE '2024%' ORDER BY c.nome,medio,dhiego
+p10,Qual é a quantidade total vendida de cada produto?,piloto_pt,"SELECT p.nome_produto, SUM(i.quantidade) AS total FROM produtos p JOIN itens_pedido i ON i.id_produto = p.id_produto GROUP BY p.nome_produto ORDER BY total DESC",medio,dhiego
+p11,Qual é o ticket médio dos pedidos?,piloto_pt,"SELECT ROUND(AVG(valor_total), 2) FROM pedidos",medio,dhiego
+p12,Quais produtos nunca foram vendidos?,piloto_pt,SELECT nome_produto FROM produtos WHERE id_produto NOT IN (SELECT id_produto FROM itens_pedido),medio,dhiego
+p13,"Quantos pedidos cada cliente fez, incluindo os que não fizeram nenhum?",piloto_pt,"SELECT c.nome, COUNT(p.id_pedido) AS qtd FROM clientes c LEFT JOIN pedidos p ON p.id_cliente = c.id_cliente GROUP BY c.nome ORDER BY qtd DESC",medio,dhiego
+p14,Qual categoria gerou o maior faturamento?,piloto_pt,SELECT p.categoria FROM produtos p JOIN itens_pedido i ON i.id_produto = p.id_produto GROUP BY p.categoria ORDER BY SUM(i.quantidade * i.preco_unitario) DESC LIMIT 1,medio,dhiego
+p15,Quais clientes de Minas Gerais fizeram pedidos acima de 500 reais?,piloto_pt,SELECT DISTINCT c.nome FROM clientes c JOIN pedidos p ON p.id_cliente = c.id_cliente WHERE c.uf = 'MG' AND p.valor_total > 500 ORDER BY c.nome,medio,dhiego
+p16,Qual cliente fez o maior número de pedidos e quantos foram?,piloto_pt,"SELECT c.nome, COUNT(*) AS qtd FROM clientes c JOIN pedidos p ON p.id_cliente = c.id_cliente GROUP BY c.nome ORDER BY qtd DESC LIMIT 1",dificil,dhiego
+p17,Qual produto gerou o maior faturamento em 2023?,piloto_pt,SELECT p.nome_produto FROM produtos p JOIN itens_pedido i ON i.id_produto = p.id_produto JOIN pedidos pe ON pe.id_pedido = i.id_pedido WHERE pe.data_pedido LIKE '2023%' GROUP BY p.nome_produto ORDER BY SUM(i.quantidade * i.preco_unitario) DESC LIMIT 1,dificil,dhiego
+p18,Mostre o total de pedidos por mês no ano de 2023.,piloto_pt,"SELECT strftime('%m', data_pedido) AS mes, COUNT(*) AS total FROM pedidos WHERE data_pedido LIKE '2023%' GROUP BY mes ORDER BY mes",dificil,dhiego
+p19,Quais clientes gastaram mais que a média de gasto por cliente?,piloto_pt,"SELECT c.nome, ROUND(SUM(p.valor_total), 2) AS gasto FROM clientes c JOIN pedidos p ON p.id_cliente = c.id_cliente GROUP BY c.nome HAVING gasto > (SELECT AVG(t.valor_total) FROM pedidos t) ORDER BY gasto DESC",dificil,dhiego
+p20,Qual é a diferença entre o pedido de maior valor e o de menor valor?,piloto_pt,"SELECT ROUND(MAX(valor_total) - MIN(valor_total), 2) FROM pedidos",dificil,dhiego
