@@ -41,6 +41,18 @@ MODELOS = [
     "qwen/qwen3-coder-30b-a3b-instruct",
 ]
 
+# Provedor fixo por modelo. Nome tem de casar com provider_name do OpenRouter.
+# allow_fallbacks=False: se o provedor recusar, a chamada falha e fica registrada
+# como erro de coleta, em vez de trocar de backend em silencio.
+PROVEDOR = {
+    "anthropic/claude-opus-5.5": "Amazon Bedrock",
+    "qwen/qwen3-coder-30b-a3b-instruct": "Amazon Bedrock",
+    "google/gemma-3-4b-it": "DeepInfra",
+    "meta-llama/llama-3.1-8b-instruct": "Amazon Bedrock",
+    # llama-3.2-3b nao tem endpoint Bedrock; Parasail e o unico disponivel
+    "meta-llama/llama-3.2-3b-instruct": "Parasail",
+}
+
 BLOCO = re.compile(r"```(?:sql)?\s*(.*?)```", re.S | re.I)
 TABELAS = ("internacao", "cid10", "procedimento", "municipio")
 
@@ -127,7 +139,9 @@ def extrair_sql(texto):
 
 
 def chamar(chave, modelo, mensagens, temperatura, max_tokens, tentativas=4):
-    corpo = {"model": modelo, "messages": mensagens, "temperature": temperatura, "max_tokens": max_tokens}
+    corpo = {"model": modelo, "messages": mensagens, "temperature": temperatura,
+             "max_tokens": max_tokens,
+             "provider": {"order": [PROVEDOR[modelo]], "allow_fallbacks": False}}
     headers = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json",
                "X-Title": "sih-text-to-sql"}
     espera = 2.0
@@ -230,6 +244,8 @@ def main():
     for d, (ddl, _, nome) in esquemas.items():
         print(f"{d}: ddl {len(ddl)} chars | dialeto {nome}")
     print(f"prompt: {args.prompt} | versao {prompt.get('versao')}")
+    for m in args.modelos:
+        print(f"  provedor fixo: {m} -> {PROVEDOR.get(m, 'SEM FIXACAO')}")
     print(f"dicionario: {len(dicionario)} chars | perguntas: {len(perguntas)}")
     print(f"modelos: {len(args.modelos)} | repeticoes: {args.repeticoes} | "
           f"chamadas: {len(args.modelos) * len(perguntas) * 2 * args.repeticoes}")
@@ -271,7 +287,9 @@ def main():
                 uso = resp.get("usage") or {}
                 base.update(saida_bruta=escolha, sql_previsto=extrair_sql(escolha),
                             tokens_entrada=uso.get("prompt_tokens"),
-                            tokens_saida=uso.get("completion_tokens"), erro=None)
+                            tokens_saida=uso.get("completion_tokens"),
+                            provedor_respondido=resp.get("provider"),
+                            erro=None)
                 return base
 
             pendentes = [(q, k) for k in range(args.repeticoes) for q in perguntas
