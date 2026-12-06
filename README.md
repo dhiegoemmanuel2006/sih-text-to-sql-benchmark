@@ -13,7 +13,7 @@ O projeto compara modelos de linguagem em dois motores de banco (SQLite e Postgr
 | Perguntas | 20 em PT-BR, gabarito revisado e validado nos dois motores |
 | Metadados | 131 colunas com descrição oficial, descrição de negócio e 3 valores reais |
 | Rodadas v1/v3 | completas nos dois motores, gabarito antigo |
-| Rodada v4 | completa nos dois motores, 200 chamadas sem erro de API |
+| Rodada v5 | completa nos dois motores, gabarito com desempate por código |
 | Dataset Hugging Face | em `dataset_hf/`, ainda não publicado |
 | Lumi | não executado |
 
@@ -54,6 +54,8 @@ O gabarito passou por revisão que corrigiu cinco defeitos:
 3. `sih18` comparava idades em dias, meses e anos como se todas fossem anos. Agora filtra `cod_idade = '4'`.
 4. Ordenação dos top-N era instável. Ganhou desempate determinístico.
 5. `sih05` não declarava a unidade de tempo. Agora diz "em dias".
+6. `sih03`, `sih09`, `sih12`, `sih15` e `sih19` passaram a desempatar por código (`cod_ibge` ou `codigo`), não por nome. Nome pode repetir entre municípios e procedimentos.
+7. `sih19` mudou de pergunta. A versão anterior comparava `val_tot` da AIH com `vl_sh + vl_sp` do SIGTAP, o que é inválido: o primeiro é o total da internação, com UTI e OPME; o segundo é valor unitário de tabela. A pergunta atual é sobre permanência por procedimento de alta complexidade. **A pergunta 19 do gabarito anterior não é comparável com esta.**
 
 ## Os prompts
 
@@ -90,38 +92,49 @@ Pergunta do usuário: {pergunta}
 
 O dicionário do v4 tem 11.625 caracteres contra 7.029 do v3. O schema é extraído do banco do dialeto em uso: `sqlite_master` no SQLite, `information_schema` no PostgreSQL.
 
-## Resultados — rodada v4
+## Resultados — rodada v5
 
-Gabarito revisado, uma execução, temperatura 0.
+Gabarito final, com desempate determinístico por código. Uma execução, temperatura 0. A coluna **exato** exige que a consulta rode, devolva o mesmo número de colunas, as mesmas linhas e a mesma ordem quando o gabarito tem `ORDER BY`.
 
-| Modelo | Dialeto | EX estrito | EX% | EX tolerante | EX% tol. | Executou | Latência | Custo |
-|---|---|---|---|---|---|---|---|---|
-| `qwen/qwen3-coder-30b-a3b-instruct` | SQLite | 11/20 | **55,0%** | 11/20 | 55,0% | 19 | 1,66 s | US$ 0,008 |
-| `qwen/qwen3-coder-30b-a3b-instruct` | PostgreSQL | 10/20 | 50,0% | 10/20 | 50,0% | 18 | 1,49 s | US$ 0,008 |
-| `anthropic/claude-opus-5.5` | SQLite | 8/20 | 40,0% | 10/20 | 50,0% | 20 | 4,23 s | US$ 0,728 |
-| `anthropic/claude-opus-5.5` | PostgreSQL | 7/20 | 35,0% | **12/20** | **60,0%** | 20 | 4,12 s | US$ 0,710 |
-| `meta-llama/llama-3.1-8b-instruct` | SQLite | 4/20 | 20,0% | 4/20 | 20,0% | 20 | 0,92 s | US$ 0,005 |
-| `meta-llama/llama-3.1-8b-instruct` | PostgreSQL | 5/20 | 25,0% | 5/20 | 25,0% | 16 | 0,72 s | US$ 0,005 |
-| `meta-llama/llama-3.2-3b-instruct` | SQLite | 2/20 | 10,0% | 2/20 | 10,0% | 17 | 2,95 s | US$ 0,005 |
-| `meta-llama/llama-3.2-3b-instruct` | PostgreSQL | 3/20 | 15,0% | 3/20 | 15,0% | 14 | 3,83 s | US$ 0,005 |
-| `google/gemma-3-4b-it` | PostgreSQL | 3/20 | 15,0% | 3/20 | 15,0% | 14 | 1,94 s | US$ 0,006 |
-| `google/gemma-3-4b-it` | SQLite | 0/20 | 0,0% | 0/20 | 0,0% | 13 | 1,40 s | US$ 0,006 |
+| Modelo | Dialeto | Rodou | Colunas | Valores | Ordem | Exato | % | Latência | Custo |
+|---|---|---|---|---|---|---|---|---|---|
+| `qwen/qwen3-coder-30b-a3b-instruct` | SQLite | 19 | 14 | 11 | 11 | **11** | **55,0%** | 1,66 s | US$ 0,008 |
+| `qwen/qwen3-coder-30b-a3b-instruct` | PostgreSQL | 18 | 13 | 10 | 10 | **10** | **50,0%** | 1,57 s | US$ 0,008 |
+| `anthropic/claude-opus-5.5` | SQLite | 20 | 12 | 8 | 10 | **8** | **40,0%** | 4,00 s | US$ 0,723 |
+| `anthropic/claude-opus-5.5` | PostgreSQL | 19 | 10 | 8 | 9 | **8** | **40,0%** | 3,95 s | US$ 0,670 |
+| `meta-llama/llama-3.1-8b-instruct` | PostgreSQL | 17 | 7 | 5 | 5 | **5** | **25,0%** | 1,02 s | US$ 0,005 |
+| `meta-llama/llama-3.1-8b-instruct` | SQLite | 20 | 4 | 4 | 4 | **4** | **20,0%** | 0,75 s | US$ 0,005 |
+| `google/gemma-3-4b-it` | PostgreSQL | 15 | 8 | 4 | 5 | **4** | **20,0%** | 1,68 s | US$ 0,006 |
+| `meta-llama/llama-3.2-3b-instruct` | PostgreSQL | 13 | 6 | 3 | 6 | **3** | **15,0%** | 7,58 s | US$ 0,005 |
+| `meta-llama/llama-3.2-3b-instruct` | SQLite | 18 | 6 | 2 | 5 | **2** | **10,0%** | 4,47 s | US$ 0,005 |
+| `google/gemma-3-4b-it` | SQLite | 16 | 8 | 1 | 2 | **1** | **5,0%** | 2,38 s | US$ 0,006 |
 
-Custo total da rodada: **US$ 1,49**. O Opus responde por 97% do valor. 200 chamadas, zero erro de API.
+Custo total: **US$ 1,44**. 200 chamadas, zero erro de API. O Opus responde por 97% do valor.
 
-### Duas métricas
+### Comparação com a rodada v4
 
-**EX estrito** compara multiconjunto de linhas com valores arredondados a dois centavos, exigindo o mesmo número de colunas. **EX tolerante** aceita que a resposta contenha as colunas do gabarito mais colunas extras.
+O único código alterado entre v4 e v5 foi o desempate: `ORDER BY ... , m.cod_ibge` em vez de `m.nome`, e `p.codigo` em vez de `p.nome`. Efeito medido:
 
-A distinção importa: o Opus devolve `uf`, `total_internacoes` e `total_obitos` além do pedido. Pelo padrão da literatura isso é erro; por conteúdo, é resposta certa. No PostgreSQL ele vai de 35% para 60% com a métrica tolerante.
+| Modelo | Dialeto | v4 exato | v5 exato |
+|---|---|---|---|
+| Opus 5.5 | PostgreSQL | 7 | **8** |
+| Gemma 3 4B | PostgreSQL | 3 | **4** |
+| Gemma 3 4B | SQLite | 0 | **1** |
+| Demais | ambos | igual | igual |
+
+Três casos mudaram com a mesma pergunta e a mesma temperatura 0. Isso é **não determinismo do provedor**, não efeito do desempate: o OpenRouter roteia entre backends diferentes. Consequência para o artigo: uma execução não basta, e a variação de um a dois casos (5 a 10 pontos percentuais) precisa ser reportada.
 
 ### O que os números dizem
 
-- **Qwen3 Coder supera o Opus nos dois motores**: 55% contra 40% no SQLite, 50% contra 35% no PostgreSQL. São 30B totais com 3B ativos custando 1/90 do Opus. Esquema de 116 colunas com 11 mil caracteres de metadados é território de modelo especializado em código.
-- **O Opus ganha quando se tolera coluna extra**: 60% no PostgreSQL contra 35% estrito. Ele responde certo e entrega contexto além do pedido. Dos 20 casos, 5 são acertos com colunas extras.
-- **Modelos pequenos vão melhor no PostgreSQL** que no SQLite: Gemma 0 para 3, Llama 3.1 4 para 5, Llama 3.2 2 para 3. O schema tipado do PostgreSQL parece ajudar mais que o SQLite sem tipo, ao contrário do que a intuição sugere.
-- **Gemma 3 4B zerou no SQLite**: 13 de 20 consultas nem executaram. No PostgreSQL executou 14 e acertou 3. Modelo de 4B é sensível à forma do schema.
-- **O dicionário enriquecido não é gratuito**: acrescenta cerca de 4.600 caracteres por chamada e encarece o token de entrada.
+- **Qwen3 Coder vence nos dois motores**: 55% e 50% contra 40% do Opus. Custa cerca de 1/90 e roda com 3B de parâmetros ativos.
+- **Opus erra por pouco.** Em `sih04` devolveu 15.506 onde o correto é 15.304; em `sih13`, 3.151 contra 3.155. Filtro ligeiramente diferente, não SQL inválido.
+- **Coluna extra é o erro mais comum** nos modelos grandes: o Opus devolve 4 colunas onde o gabarito tem 2 em 11 dos 20 casos.
+- **Gemma 3 4B no SQLite executou 16 e acertou 1.** Roda sem erro e devolve número errado, o pior modo de falha para uso real.
+- **Modelo pequeno vai melhor no PostgreSQL** que no SQLite na maioria dos casos, apesar do schema tipado ser mais verboso.
+
+### Auditoria
+
+`scripts/07_auditar_resultados.py --tag v5` reexecuta tudo contra o banco e grava `resultados/auditoria_v5.xlsx`, com aba `casos` contendo, para cada divergência, as linhas que faltaram e as que sobraram. Não consome API.
 
 ## Estrutura do repositório
 
@@ -142,7 +155,9 @@ artigo-textosql-lumi-benchmark/
   resultados/
     comparativo_openrouter.xlsx    rodada v1 (Spider/SIH, prompt v1)
     comparativo_dialetos.xlsx      rodada v3 (dois dialetos, prompt v3)
-    comparativo_dialetos_v4.xlsx   rodada v4 (prompt com metadados)
+    comparativo_dialetos_v4.xlsx   rodada v4
+    comparativo_dialetos_v5.xlsx   rodada v5 (gabarito final)
+    auditoria_v4.xlsx / auditoria_v5.xlsx  verificacao exata por caso
     bruto/, bruto_dialetos*/       respostas JSONL por modelo e dialeto
   scripts/
     00_converter_dbc.py            .dbc para CSV consolidado
