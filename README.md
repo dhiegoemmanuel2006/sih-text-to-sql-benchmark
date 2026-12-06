@@ -13,7 +13,7 @@ O projeto compara modelos de linguagem em dois motores de banco (SQLite e Postgr
 | Perguntas | 20 em PT-BR, gabarito revisado e validado nos dois motores |
 | Metadados | 131 colunas com descrição oficial, descrição de negócio e 3 valores reais |
 | Rodadas v1/v3 | completas nos dois motores, gabarito antigo |
-| Rodada v4 | SQLite completo, PostgreSQL só com Opus (limite de orçamento estourou) |
+| Rodada v4 | completa nos dois motores, 200 chamadas sem erro de API |
 | Dataset Hugging Face | em `dataset_hf/`, ainda não publicado |
 | Lumi | não executado |
 
@@ -96,15 +96,18 @@ Gabarito revisado, uma execução, temperatura 0.
 
 | Modelo | Dialeto | EX estrito | EX% | EX tolerante | EX% tol. | Executou | Latência | Custo |
 |---|---|---|---|---|---|---|---|---|
+| `qwen/qwen3-coder-30b-a3b-instruct` | SQLite | 11/20 | **55,0%** | 11/20 | 55,0% | 19 | 1,66 s | US$ 0,008 |
+| `qwen/qwen3-coder-30b-a3b-instruct` | PostgreSQL | 10/20 | 50,0% | 10/20 | 50,0% | 18 | 1,49 s | US$ 0,008 |
 | `anthropic/claude-opus-5.5` | SQLite | 8/20 | 40,0% | 10/20 | 50,0% | 20 | 4,23 s | US$ 0,728 |
-| `anthropic/claude-opus-5.5` | PostgreSQL | 7/20 | 35,0% | 12/20 | 60,0% | 20 | 4,12 s | US$ 0,710 |
-| `qwen/qwen3-coder-30b-a3b-instruct` | SQLite | 11/20 | 55,0% | 11/20 | 55,0% | 19 | 1,66 s | US$ 0,008 |
+| `anthropic/claude-opus-5.5` | PostgreSQL | 7/20 | 35,0% | **12/20** | **60,0%** | 20 | 4,12 s | US$ 0,710 |
 | `meta-llama/llama-3.1-8b-instruct` | SQLite | 4/20 | 20,0% | 4/20 | 20,0% | 20 | 0,92 s | US$ 0,005 |
+| `meta-llama/llama-3.1-8b-instruct` | PostgreSQL | 5/20 | 25,0% | 5/20 | 25,0% | 16 | 0,72 s | US$ 0,005 |
 | `meta-llama/llama-3.2-3b-instruct` | SQLite | 2/20 | 10,0% | 2/20 | 10,0% | 17 | 2,95 s | US$ 0,005 |
+| `meta-llama/llama-3.2-3b-instruct` | PostgreSQL | 3/20 | 15,0% | 3/20 | 15,0% | 14 | 3,83 s | US$ 0,005 |
+| `google/gemma-3-4b-it` | PostgreSQL | 3/20 | 15,0% | 3/20 | 15,0% | 14 | 1,94 s | US$ 0,006 |
 | `google/gemma-3-4b-it` | SQLite | 0/20 | 0,0% | 0/20 | 0,0% | 13 | 1,40 s | US$ 0,006 |
-| `google/gemma-3-4b-it` | PostgreSQL | 2/20 | 10,0% | 2/20 | 10,0% | 4 | 0,39 s | US$ 0,001 |
 
-**As linhas de PostgreSQL de Qwen, Llama 3.1 e Llama 3.2 estão ausentes porque a chave do OpenRouter estourou o orçamento do workspace no meio da rodada.** Os registros existentes são erro HTTP 403, não SQL. Não use esses números.
+Custo total da rodada: **US$ 1,49**. O Opus responde por 97% do valor. 200 chamadas, zero erro de API.
 
 ### Duas métricas
 
@@ -114,9 +117,11 @@ A distinção importa: o Opus devolve `uf`, `total_internacoes` e `total_obitos`
 
 ### O que os números dizem
 
-- Qwen3 Coder, 30B totais e 3B ativos, supera o Opus em SQLite: 55% contra 40%. Esquema de 116 colunas com 11 mil caracteres de metadados é território de modelo especializado em código.
-- Gemma 3 4B caiu de 2/20 no v3 para 0/20 no v4. Metadado mais longo atrapalhou modelo pequeno. É achado, não ruído.
-- O dicionário enriquecido não é gratuito: aumenta cerca de 4.600 caracteres por chamada e custa mais token.
+- **Qwen3 Coder supera o Opus nos dois motores**: 55% contra 40% no SQLite, 50% contra 35% no PostgreSQL. São 30B totais com 3B ativos custando 1/90 do Opus. Esquema de 116 colunas com 11 mil caracteres de metadados é território de modelo especializado em código.
+- **O Opus ganha quando se tolera coluna extra**: 60% no PostgreSQL contra 35% estrito. Ele responde certo e entrega contexto além do pedido. Dos 20 casos, 5 são acertos com colunas extras.
+- **Modelos pequenos vão melhor no PostgreSQL** que no SQLite: Gemma 0 para 3, Llama 3.1 4 para 5, Llama 3.2 2 para 3. O schema tipado do PostgreSQL parece ajudar mais que o SQLite sem tipo, ao contrário do que a intuição sugere.
+- **Gemma 3 4B zerou no SQLite**: 13 de 20 consultas nem executaram. No PostgreSQL executou 14 e acertou 3. Modelo de 4B é sensível à forma do schema.
+- **O dicionário enriquecido não é gratuito**: acrescenta cerca de 4.600 caracteres por chamada e encarece o token de entrada.
 
 ## Estrutura do repositório
 
