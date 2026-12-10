@@ -2,20 +2,20 @@
 
 Benchmark de tradução de perguntas em português para SQL sobre microdados reais do Sistema de Informações Hospitalares do SUS (SIH/SUS), recorte do estado de Goiás, 2020 a 2026.
 
-O projeto compara modelos de linguagem em dois motores de banco (SQLite e PostgreSQL) e nasceu com foco no **Lumi-4B** (CEIA/UFG), modelo brasileiro de pesos abertos. O Lumi ainda não entrou nas rodadas registradas aqui: falta definir a licença de publicação e o ambiente de inferência.
+A **avaliação principal** deste projeto é o modelo brasileiro de pesos abertos **[`ceia-research/lumi-4b`](https://huggingface.co/ceia-research/lumi-4b)** (**Lumi-4B**, CEIA/UFG), comparado em dois motores de banco (**SQLite** e **PostgreSQL**) contra baselines abertos de porte equivalente/maior e modelos de fronteira.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
+| **Lumi-4B (modelo principal)** | **executado na rodada v5 (NVIDIA L4, `bf16` puro), 35,0% EX exato em SQLite e PostgreSQL** |
 | Banco SQLite | pronto, 2.724.812 internações |
 | Banco PostgreSQL | pronto, container Docker, mesma carga |
 | Perguntas | 20 em PT-BR, gabarito revisado e validado nos dois motores |
 | Metadados | 131 colunas com descrição oficial, descrição de negócio e 3 valores reais |
 | Rodadas v1/v3 | completas nos dois motores, gabarito antigo |
-| Rodada v5 | completa nos dois motores, gabarito com desempate por código |
+| Rodada v5 | completa nos dois motores (6 modelos, incluindo **Lumi-4B**), gabarito com desempate por código |
 | Dataset Hugging Face | em `dataset_hf/`, ainda não publicado |
-| Lumi | não executado |
 
 ## Os dados
 
@@ -92,24 +92,26 @@ Pergunta do usuário: {pergunta}
 
 O dicionário do v4 tem 11.625 caracteres contra 7.029 do v3. O schema é extraído do banco do dialeto em uso: `sqlite_master` no SQLite, `information_schema` no PostgreSQL.
 
-## Resultados — rodada v5
+## Resultados — rodada v5 (foco no CEIA Lumi-4B)
 
-Gabarito final, com desempate determinístico por código. Uma execução, temperatura 0. A coluna **exato** exige que a consulta rode, devolva o mesmo número de colunas, as mesmas linhas e a mesma ordem quando o gabarito tem `ORDER BY`.
+Gabarito final, com desempate determinístico por código. Uma execução determinística (temperatura 0 / `do_sample=False`). A coluna **Exato** exige que a consulta rode, devolva o mesmo número de colunas, as mesmas linhas e a mesma ordem quando o gabarito tem `ORDER BY`. O **`ceia-research/lumi-4b`** (em **negrito** abaixo) é o objeto principal da avaliação, executado em precisão nativa `bfloat16` (GPU NVIDIA L4, sem quantização) com o mesmo prompt `v4` dos demais modelos.
 
 | Modelo | Dialeto | Rodou | Colunas | Valores | Ordem | Exato | % | Latência | Custo |
 |---|---|---|---|---|---|---|---|---|---|
-| `qwen/qwen3-coder-30b-a3b-instruct` | SQLite | 19 | 14 | 11 | 11 | **11** | **55,0%** | 1,66 s | US$ 0,008 |
-| `qwen/qwen3-coder-30b-a3b-instruct` | PostgreSQL | 18 | 13 | 10 | 10 | **10** | **50,0%** | 1,57 s | US$ 0,008 |
-| `anthropic/claude-opus-5.5` | SQLite | 20 | 12 | 8 | 10 | **8** | **40,0%** | 4,00 s | US$ 0,723 |
-| `anthropic/claude-opus-5.5` | PostgreSQL | 19 | 10 | 8 | 9 | **8** | **40,0%** | 3,95 s | US$ 0,670 |
-| `meta-llama/llama-3.1-8b-instruct` | PostgreSQL | 17 | 7 | 5 | 5 | **5** | **25,0%** | 1,02 s | US$ 0,005 |
-| `meta-llama/llama-3.1-8b-instruct` | SQLite | 20 | 4 | 4 | 4 | **4** | **20,0%** | 0,75 s | US$ 0,005 |
-| `google/gemma-3-4b-it` | PostgreSQL | 15 | 8 | 4 | 5 | **4** | **20,0%** | 1,68 s | US$ 0,006 |
-| `meta-llama/llama-3.2-3b-instruct` | PostgreSQL | 13 | 6 | 3 | 6 | **3** | **15,0%** | 7,58 s | US$ 0,005 |
-| `meta-llama/llama-3.2-3b-instruct` | SQLite | 18 | 6 | 2 | 5 | **2** | **10,0%** | 4,47 s | US$ 0,005 |
-| `google/gemma-3-4b-it` | SQLite | 16 | 8 | 1 | 2 | **1** | **5,0%** | 2,38 s | US$ 0,006 |
+| `qwen/qwen3-coder-30b-a3b-instruct` | SQLite | 19 | 14 | 11 | 11 | 11 | 55,0% | 1,66 s | US$ 0,008 |
+| `qwen/qwen3-coder-30b-a3b-instruct` | PostgreSQL | 18 | 13 | 10 | 10 | 10 | 50,0% | 1,57 s | US$ 0,008 |
+| `anthropic/claude-opus-5.5` | SQLite | 20 | 12 | 8 | 10 | 8 | 40,0% | 4,00 s | US$ 0,723 |
+| `anthropic/claude-opus-5.5` | PostgreSQL | 19 | 10 | 8 | 9 | 8 | 40,0% | 3,95 s | US$ 0,670 |
+| **`ceia-research/lumi-4b` (L4 `bf16`)** | **SQLite** | **19** | **11** | **7** | **9** | **7** | **35,0%** | **4,85 s** | **US$ 0,00** |
+| **`ceia-research/lumi-4b` (L4 `bf16`)** | **PostgreSQL** | **19** | **12** | **7** | **9** | **7** | **35,0%** | **4,48 s** | **US$ 0,00** |
+| `meta-llama/llama-3.1-8b-instruct` | PostgreSQL | 17 | 7 | 5 | 5 | 5 | 25,0% | 1,02 s | US$ 0,005 |
+| `meta-llama/llama-3.1-8b-instruct` | SQLite | 20 | 4 | 4 | 4 | 4 | 20,0% | 0,75 s | US$ 0,005 |
+| `google/gemma-3-4b-it` | PostgreSQL | 15 | 8 | 4 | 5 | 4 | 20,0% | 1,68 s | US$ 0,006 |
+| `meta-llama/llama-3.2-3b-instruct` | PostgreSQL | 13 | 6 | 3 | 6 | 3 | 15,0% | 7,58 s | US$ 0,005 |
+| `meta-llama/llama-3.2-3b-instruct` | SQLite | 18 | 6 | 2 | 5 | 2 | 10,0% | 4,47 s | US$ 0,005 |
+| `google/gemma-3-4b-it` | SQLite | 16 | 8 | 1 | 2 | 1 | 5,0% | 2,38 s | US$ 0,006 |
 
-Custo total: **US$ 1,44**. 200 chamadas, zero erro de API. O Opus responde por 97% do valor.
+Total da rodada `v5`: **240 execuções** (40 do **Lumi-4B** em Colab L4 `bf16` + 200 via OpenRouter, custo OpenRouter de **US$ 1,44**, com o Opus respondendo por 97% do valor).
 
 ### Comparação com a rodada v4
 
@@ -126,11 +128,12 @@ Três casos mudaram com a mesma pergunta e a mesma temperatura 0. Isso é **não
 
 ### O que os números dizem
 
-- **Qwen3 Coder vence nos dois motores**: 55% e 50% contra 40% do Opus. Custa cerca de 1/90 e roda com 3B de parâmetros ativos.
-- **Opus erra por pouco.** Em `sih04` devolveu 15.506 onde o correto é 15.304; em `sih13`, 3.151 contra 3.155. Filtro ligeiramente diferente, não SQL inválido.
-- **Coluna extra é o erro mais comum** nos modelos grandes: o Opus devolve 4 colunas onde o gabarito tem 2 em 11 dos 20 casos.
-- **Gemma 3 4B no SQLite executou 16 e acertou 1.** Roda sem erro e devolve número errado, o pior modo de falha para uso real.
-- **Modelo pequeno vai melhor no PostgreSQL** que no SQLite na maioria dos casos, apesar do schema tipado ser mais verboso.
+- **CEIA Lumi-4B (modelo principal) lidera com folga entre modelos pequenos e médios:** alcançou **35,0% EX exato nos dois dialetos** (7/20 em SQLite e 7/20 em PostgreSQL) e **95% de execução válida (19/20)** — superando o **Llama 3.1 8B** (2× maior: 20%/25%), o **Gemma 3 4B** (5%/20%) e o **Llama 3.2 3B** (10%/15%), ficando a apenas **1 questão (5 p.p.) do Claude Opus 5.5** (40%).
+- **Comportamento do Lumi-4B por dificuldade e tipo de erro:** acerta fáceis (`sih01`, `sih02`, `sih03` no SQLite, `sih04`), médias (`sih08`, `sih09`, `sih11`) e uma difícil no PostgreSQL (`sih16`). Quase todas as falhas não são de sintaxe (19/20 executam), mas sim de **projeção com número diferente de colunas** (`sih06`, `sih07`, `sih10`, `sih14`, `sih17`, `sih20`).
+- **Qwen3 Coder 30B é o teto aberto da rodada:** 55% e 50% contra 40% do Opus, custando cerca de 1/90 com 3B de parâmetros ativos (MoE).
+- **Opus erra por pouco:** em `sih04` devolveu 15.506 onde o correto é 15.304; em `sih13`, 3.151 contra 3.155. Coluna extra também é o erro mais frequente (11 de 20 casos).
+- **Gemma 3 4B no SQLite executou 16 e acertou 1:** roda sem erro e devolve número errado, o pior modo de falha para uso real.
+- **Portabilidade entre dialetos:** o **Lumi-4B** manteve desempenho simétrico entre SQLite e PostgreSQL (35% em ambos), enquanto outros modelos pequenos oscilaram bastante (ex.: Gemma 3 4B caiu de 20% para 5% no SQLite).
 
 ### Auditoria
 
@@ -166,6 +169,8 @@ artigo-textosql-lumi-benchmark/
     03_gerar_postgres.py           schema e carga do Postgres
     05_revisar_perguntas.py        revalida o gabarito nos dois motores
     06_gerar_metadados.py          metadados com exemplos reais
+    07_auditar_resultados.py       auditoria exata nos dois motores (gera auditoria_v5.xlsx)
+    benchmark_lumi_sih_colab.ipynb notebook Colab autocontido para avaliar o Lumi-4B (L4/A100/T4)
     comparar_dialetos.py           roda modelos nos dois bancos e gera Excel
     comparar_modelos.py            versão anterior, um banco só
     avaliar_resultados.py          reavalia JSONL sem chamar API
